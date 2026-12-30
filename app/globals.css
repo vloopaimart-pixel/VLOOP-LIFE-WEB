@@ -22,3 +22,37 @@
 @media(max-width:900px){.nav-links{gap:12px;font-size:10px}.brand{min-width:220px}.smartpad-panel{grid-template-columns:1fr 1fr}.category-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.header{position:relative;flex-wrap:wrap;gap:10px}.nav-links{order:3;width:100%;overflow:auto;padding:5px 0 2px}.header-actions{margin-left:auto}.brand{min-width:0}.hero{grid-template-columns:1fr;padding-top:48px;padding-bottom:20px}.hero-visual{height:230px;margin-top:15px}.orbit-one{width:280px}.orbit-two{height:260px}.orbit-three{width:320px}.tile-main{width:125px;height:135px}.tile-small{width:83px;height:72px}.trust-row{padding:17px 20px;gap:9px}.trust-row>div{grid-template-columns:25px 1fr}.trust-row b{font-size:9px}.trust-row small{font-size:8px}.section-wrap{padding:48px 18px}.section-heading h2{font-size:24px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{min-height:120px;padding:13px 11px;gap:9px}.category-icon{width:34px;height:34px;font-size:18px}.category-card h3{font-size:11px}.category-card p{font-size:8px}.smartpad-panel{grid-template-columns:1fr}.smartpad-intro,.keypad-area{padding:19px}.benefit-card{grid-template-columns:1fr}.benefit-copy{padding:27px}.benefit-side{border-left:0;border-top:1px solid #ffffff17;padding:24px 27px}.care-card{align-items:flex-start;flex-wrap:wrap}.separate-label{margin-left:74px}.mode-row{align-items:flex-start;flex-direction:column}.mode-switch{align-self:stretch}.mode-switch button{flex:1}}
 @media(max-width:420px){.top-strip{font-size:7px;letter-spacing:.7px}.top-strip span:last-child{font-size:7px}.brand-mark{width:38px;height:38px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:8px}.help-button{padding:8px 9px;font-size:9px}.header-actions select{padding:8px 6px}.hero h1{font-size:42px}.trust-row{grid-template-columns:1fr;gap:11px}.trust-row>div{grid-template-columns:28px 1fr}.category-grid{grid-template-columns:1fr 1fr}.category-card{min-height:128px;display:block}.category-icon{margin-bottom:9px}.category-card-content{padding-right:0}.category-arrow{top:12px}.section-heading{align-items:flex-start;flex-direction:column}.demo-pill{align-self:flex-start}.module-tab{padding:9px 10px;font-size:9px}.benefit-copy h2{font-size:27px}.care-symbol{width:45px;height:45px}.separate-label{margin-left:64px;font-size:7px}.points-result strong{font-size:23px}}
+
+/* VLOOP AI MART professional polish */
+.international-label{display:block;color:var(--cyan);font:800 11px Manrope,sans-serif;letter-spacing:1.7px;margin-top:5px}
+.hub-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:25px}
+.hub-card{min-width:0;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;gap:13px;text-align:left;position:relative;padding:17px;background:linear-gradient(145deg,#17263d,#111a2b);border:1px solid #2c405b;border-radius:15px;color:#fff}
+.hub-card:hover,.hub-card.selected-hub{border-color:var(--cyan);box-shadow:0 0 24px #00d4ff13}
+.hub-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#1d354c;font-size:22px}
+.hub-card-copy b{display:block;font:800 13px Manrope;color:#f4f8ff}
+.hub-card-copy small{display:block;font-size:9px;line-height:1.5;color:#9aabc1;margin-top:5px}
+.hub-card-copy em{display:block;font-style:normal;color:var(--cyan);font-size:9px;font-weight:800;margin-top:9px}
+.hub-arrow{position:absolute;right:14px;top:13px;color:#7b90ab}
+.care-hub{background:linear-gradient(145deg,#102b2a,#14252e);border-color:#24624e}.care-hub .hub-icon{background:#164c3b}.care-hub .hub-card-copy em{color:#68dba9}
+.hub-details{display:grid;grid-template-columns:.7fr 1.3fr;gap:20px;padding:20px;margin-top:14px;border:1px solid #2c4963;border-radius:14px;background:#111e30}
+.hub-details h3{font:800 18px Manrope;margin:7px 0;color:#f5f8ff}.hub-details p{font-size:10px;color:var(--cyan);font-weight:800}
+.hub-category-list{display:flex;flex-wrap:wrap;gap:8px;align-content:center}.hub-category-list span{padding:8px 10px;border-radius:8px;background:#1c2d43;border:1px solid #344962;color:#c9d7e8;font-size:9px}
+.care-details{border-color:#28684f;background:#102724}.care-details p{color:#69dfaa}
+.offer-policy{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;margin-top:18px;padding:14px 16px;border:1px solid #4d3c79;border-radius:11px;background:#1a1730}
+.offer-policy b{color:#d7c5ff;font-size:10px}.offer-policy span{color:#aeb9cb;font-size:9px;line-height:1.5}
+.generate-batch-button,.read-batch-button{border:0;border-radius:9px;padding:11px 16px;background:var(--cyan);color:#061321;font-size:10px;font-weight:900;margin:10px 0;cursor:pointer}
+.generate-batch-button:disabled{opacity:.35;cursor:not-allowed}
+.generated-codes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;max-height:180px;overflow:auto;padding:10px;margin:8px 0;border:1px solid #2d4059;border-radius:10px;background:#0c1524}
+.generated-codes span{padding:7px 2px;text-align:center;background:#1a2b40;border-radius:6px;color:#aeeeff;font:800 11px ui-monospace,monospace}
+.read-batch-button{background:#33275a;color:#f0eaff;border:1px solid #6250a0}
+.footer-trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.footer-trust span{padding:7px 9px;border:1px solid #2c4058;border-radius:20px;color:#b8c8db;font-size:8px}
+.admin-content h1{font:800 clamp(30px,5vw,46px) Manrope;margin:10px 0;color:#f5f8ff}.admin-lead{max-width:760px;color:#aebdd0;font-size:12px;line-height:1.7}
+.admin-warning{margin:22px 0;padding:15px;border:1px solid #80633a;border-radius:11px;background:#2a2419;color:#e7d3a4;font-size:10px;line-height:1.7}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.admin-panel{padding:22px;border:1px solid #2c3d56;border-radius:15px;background:linear-gradient(145deg,#17243a,#101a2b);margin-bottom:14px}
+.admin-panel h2{font:800 18px Manrope;margin:9px 0 18px}.admin-panel label{display:block;color:#aebed1;font-size:10px;margin:12px 0 6px}.admin-panel input{width:100%;padding:12px;border:1px solid #354861;border-radius:8px;background:#0c1524;color:#fff;font-weight:800}
+.ledger-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #2c3b50;color:#b5c4d6;font-size:11px}.ledger-row b{color:var(--cyan)}
+.admin-panel>small{display:block;color:#8194ad;font-size:9px;line-height:1.6;margin-top:12px}.admin-stat{padding:16px;margin-top:12px;border-radius:10px;background:#0c1524}.admin-stat b{display:block;color:var(--cyan);font:800 30px Manrope}.admin-stat span{color:#91a4bd;font-size:9px}
+.draw-panel p{max-width:720px;color:#aebdd0;font-size:11px;line-height:1.7}.admin-summary{display:grid;gap:8px;margin-top:14px;padding:15px;border-radius:10px;background:#0c1524;color:#b9c9dc;font-size:10px}.admin-summary b{color:#fff;font-size:12px}.admin-summary strong{color:#e8c879;margin-top:5px}
+@media(max-width:900px){.hub-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-card{min-height:140px;padding:14px}.hub-details{grid-template-columns:1fr;gap:8px}.admin-grid{grid-template-columns:1fr}.international-label{font-size:10px;letter-spacing:1.2px}}
+@media(max-width:420px){.hub-card-copy b{font-size:11px}.hub-card-copy small{font-size:8px}.generated-codes{grid-template-columns:repeat(4,minmax(0,1fr))}}
