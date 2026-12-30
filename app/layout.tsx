@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VLOOP LIFE WEB | Smarter Commerce. Trusted Rewards.",
-  description: "VLOOP marketplace preview — commerce first, customer benefits second, community third."
+  title: "VLOOP AI MART | International Platform",
+  description: "VLOOP AI MART — International commerce platform preview. Smarter Commerce. Trusted Rewards."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
