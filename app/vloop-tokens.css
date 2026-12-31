@@ -1,0 +1,36 @@
+/* VLOOP Design System Tokens — P4-041 Foundation */
+:root {
+  --vloop-bg-canvas: #0B1120;
+  --vloop-bg-surface: #111827;
+  --vloop-bg-elevated: #1E293B;
+  --vloop-accent-cyan: #00D4FF;
+  --vloop-accent-violet: #7C3AED;
+  --vloop-accent-gold: #FDE047;
+  --vloop-accent-care: #10B981;
+  --vloop-text-primary: #FFFFFF;
+  --vloop-text-secondary: #CBD5E1;
+  --vloop-border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Compatibility aliases for the existing VLOOP interface */
+  --navy: var(--vloop-bg-canvas);
+  --slate: var(--vloop-bg-surface);
+  --panel: var(--vloop-bg-elevated);
+  --cyan: var(--vloop-accent-cyan);
+  --violet: var(--vloop-accent-violet);
+  --emerald: var(--vloop-accent-care);
+  --white: var(--vloop-text-primary);
+  --silver: var(--vloop-text-secondary);
+  --muted: #91A0B5;
+  --line: var(--vloop-border-subtle);
+  --gold: var(--vloop-accent-gold);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--vloop-bg-canvas);
+  color: var(--vloop-text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
