@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { VloopHeader } from "../components/VloopHeader";
 import { VloopLogo } from "../components/VloopLogo";
 import { VloopSmartPad } from "../components/VloopSmartPad";
+import { VloopMarketplaceProducts } from "../components/VloopMarketplaceProducts";
 
 type Hub = { name: string; icon: string; description: string; categories: string[]; rule: string };
 const hubs: Hub[] = [
@@ -63,7 +64,8 @@ export default function HomePage() {
     <section className="trust-row"><div><span>01</span><b>Commerce First</b><small>One connected marketplace</small></div><div><span>02</span><b>Rewards Second</b><small>Transparent point rules</small></div><div><span>03</span><b>Community Third</b><small>Care Club separation</small></div></section>
     <section className="market-section section-wrap" id="marketplace"><div className="section-heading"><div><div className="eyebrow">EXPLORE THE ECOSYSTEM</div><h2>Five connected marketplace hubs</h2><p>Choose a hub to explore its categories and SmartPoints rule.</p></div><span className="demo-pill">5 main hubs</span></div>
       <div className="hub-grid">{hubs.map(h => <button type="button" key={h.name} onClick={() => setSelectedHub(selectedHub === h.name ? null : h.name)} className={selectedHub === h.name ? "hub-card selected-hub" : h.name === "Care Club" ? "hub-card care-hub" : "hub-card"}><span className="hub-icon">{h.icon}</span><span className="hub-card-copy"><b>{h.name}</b><small>{h.description}</small><em>{h.categories.length} categories</em></span><span className="hub-arrow">↗</span></button>)}</div>
-      {activeHub && <div className={activeHub.name === "Care Club" ? "hub-details care-details" : "hub-details"}><div><span className="eyebrow">HUB DIRECTORY</span><h3>{activeHub.name}</h3><p>{activeHub.rule}</p></div><div className="hub-category-list">{activeHub.categories.map(c => <span key={c}>{c}</span>)}</div></div>}
+      {activeHub && <div className={activeHub.name === "Care Club" ? "hub-details care-details" : "hub-details"}><div><span className="eyebrow">HUB DIRECTORY</span><h3>{activeHub.name}</h3><p>{activeHub.rule}</p></div><div className="hub-cat      <VloopMarketplaceProducts />
+egory-list">{activeHub.categories.map(c => <span key={c}>{c}</span>)}</div></div>}
       <div className="offer-policy"><b>Zero Hidden Discounts</b><span>Offer value is converted into SmartPoints, not shown as a direct cash discount. Optional merchant offers may be introduced separately.</span></div>
       <p className="catalog-note">Directory preview only. No live merchant listings, availability or market prices are connected yet. SmartPoints are illustrative until eligible transactions are verified.</p>
     </section>
