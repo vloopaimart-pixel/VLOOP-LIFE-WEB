@@ -37,6 +37,8 @@ export function VloopHeader({
         <span>INTERNATIONAL PLATFORM</span>
         <span className="banner-divider">·</span>
         <span>POWERED BY VCOS™</span>
+        <span className="banner-divider">·</span>
+        <span className="vloop-demo-status">DEMO PREVIEW · NO LIVE PAYMENTS</span>
       </div>
 
       <header className="header vloop-header">
