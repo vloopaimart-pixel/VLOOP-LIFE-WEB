@@ -133,3 +133,11 @@
   .vloop-international-banner{gap:5px;font-size:7px;letter-spacing:.7px}
   .vloop-demo-status{display:none}
 }
+
+/* Phase 02 — shared SmartPad engine presentation */
+.vloop-input-switch{margin-top:8px}
+.vloop-reference-value{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border:1px solid #4b4271;border-radius:9px;background:#1b1930}
+.vloop-reference-value span{font-size:9px;line-height:1.5;color:#c0b5e6}
+.vloop-reference-value b{font:800 17px Manrope;color:#d8c9ff;white-space:nowrap}
+.vloop-carry-value{margin-top:8px;color:#9aabc1;font-size:9px}
+.vloop-smartpad-panel .amount-input input{min-width:0}
