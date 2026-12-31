@@ -175,3 +175,16 @@
 .vloop-products-disclaimer{margin:14px 2px 0;color:#8293a9;font-size:9px;line-height:1.6}
 @media(max-width:1000px){.vloop-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.vloop-products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.vloop-product-art{height:112px}.vloop-product-body{padding:10px}.vloop-product-body h3{font-size:12px}.vloop-product-body>p{font-size:9px}.vloop-product-demo{font-size:7px}.vloop-product-emoji{font-size:42px}.vloop-seller-line{margin:9px 0}.vloop-product-reward{padding:8px}.vloop-product-reward strong{font-size:18px}}
+
+
+/* Phase 04 — marketplace category filters and sample product details */
+.vloop-product-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.vloop-product-filters button{border:1px solid #34465f;border-radius:20px;padding:9px 13px;background:#111c2e;color:#b8c7d9;font-size:9px;font-weight:800}
+.vloop-product-filters button.active{background:#073044;border-color:#00a9d1;color:#e8fbff}
+.vloop-product-filters>span{margin-left:auto;color:#8295ae;font-size:9px}
+.vloop-product-action{width:100%;border:0;border-top:1px solid #ffffff12;background:transparent;text-align:left;cursor:pointer}
+.vloop-product-details{margin-top:9px;padding:11px;border:1px solid #34445c;border-radius:9px;background:#0b1525}
+.vloop-product-details>b{display:block;color:#e4efff;font-size:10px}
+.vloop-product-details p{min-height:0!important;margin:6px 0!important;color:#9eafc4!important;font-size:9px!important;line-height:1.6!important}
+.vloop-product-details span{display:block;margin-top:8px;color:#e2c477;font-size:7px;font-weight:900;letter-spacing:.8px}
+.vloop-product-calculator{display:block;margin-top:10px;color:#78dce9;font-size:9px;font-weight:800}
