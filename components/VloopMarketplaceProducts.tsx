@@ -23,6 +23,7 @@ const demoProducts: DemoProduct[] = [
 
 const filters = ["All", "B2C", "C2C"] as const;
 type Filter = typeof filters[number];
+const categories = ["All categories", ...Array.from(new Set(demoProducts.map(product => product.category)))];
 
 function ProductCard({ product }: { product: DemoProduct }) {
   const [price, setPrice] = useState("");
@@ -63,23 +64,51 @@ function ProductCard({ product }: { product: DemoProduct }) {
 
 export function VloopMarketplaceProducts() {
   const [filter, setFilter] = useState<Filter>("All");
-  const visibleProducts = demoProducts.filter(product => filter === "All" || product.segment === filter);
+  const [category, setCategory] = useState("All categories");
+  const [query, setQuery] = useState("");
+  const visibleProducts = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return demoProducts.filter(product => {
+      const matchesSegment = filter === "All" || product.segment === filter;
+      const matchesCategory = category === "All categories" || product.category === category;
+      const searchableText = `${product.title} ${product.category} ${product.description} ${product.segment}`.toLowerCase();
+      return matchesSegment && matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
+    });
+  }, [filter, category, query]);
+
+  function clearFilters() {
+    setFilter("All");
+    setCategory("All categories");
+    setQuery("");
+  }
 
   return (
     <section className="vloop-products-section" aria-labelledby="vloop-products-title">
       <div className="section-heading">
-        <div><div className="eyebrow">MARKETPLACE · PRODUCT CARD SYSTEM</div>
+        <div><div className="eyebrow">MARKETPLACE · PRODUCT DISCOVERY</div>
           <h2 id="vloop-products-title">Discover everyday picks</h2>
-          <p>Filter sample listings and open their product details.</p>
+          <p>Search sample listings or filter by marketplace and category.</p>
         </div>
         <span className="demo-pill">Illustrative demo catalogue</span>
       </div>
-      <div className="vloop-product-filters" role="group" aria-label="Filter sample products">
+      <label className="vloop-product-search">
+        <span aria-hidden="true">⌕</span>
+        <span className="sr-only">Search sample products</span>
+        <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search products or categories…" />
+        {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
+      </label>
+      <div className="vloop-product-filters" role="group" aria-label="Filter sample products by marketplace">
         {filters.map(option => <button key={option} type="button" className={filter === option ? "active" : ""} aria-pressed={filter === option} onClick={() => setFilter(option)}>{option === "All" ? "All products" : option === "B2C" ? "B2C · Everyday" : "C2C · Community"}</button>)}
+        <label className="vloop-category-select">Category
+          <select value={category} onChange={event => setCategory(event.target.value)}>
+            {categories.map(option => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </label>
         <span>{visibleProducts.length} sample items</span>
+        {(query || filter !== "All" || category !== "All categories") && <button type="button" className="vloop-clear-filters" onClick={clearFilters}>Clear filters</button>}
       </div>
       <div className="vloop-products-grid">
-        {visibleProducts.map(product => <ProductCard key={product.id} product={product} />)}
+        {visibleProducts.length ? visibleProducts.map(product => <ProductCard key={product.id} product={product} />) : <div className="vloop-products-empty"><b>No sample items found</b><span>Try another search or clear the filters.</span><button type="button" onClick={clearFilters}>Show all sample items</button></div>}
       </div>
       <p className="vloop-products-disclaimer">Demo catalogue only. These are not live products or merchant offers. No seller, stock, market price, checkout or transaction is connected. SmartPoints shown are estimates only; eligible purchases require verification.</p>
     </section>
