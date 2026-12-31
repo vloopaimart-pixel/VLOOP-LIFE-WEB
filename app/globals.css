@@ -127,3 +127,9 @@
   .vloop-admin-link{font-size:8px;padding:7px}
   .vloop-header-actions select{min-width:48px;padding:7px 4px;font-size:9px}
 }
+
+.vloop-demo-status{color:#aab8cc;letter-spacing:1px}
+@media(max-width:520px){
+  .vloop-international-banner{gap:5px;font-size:7px;letter-spacing:.7px}
+  .vloop-demo-status{display:none}
+}
