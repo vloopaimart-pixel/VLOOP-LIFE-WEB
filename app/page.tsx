@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { VloopHeader } from "../components/VloopHeader";
+import { VloopLogo } from "../components/VloopLogo";
 
 type Hub = { name: string; icon: string; description: string; categories: string[]; rule: string };
 const hubs: Hub[] = [
@@ -15,7 +17,7 @@ const clampAmount = (raw: string) => { const n = Number(raw); return Number.isFi
 
 export default function HomePage() {
   const [selectedHub, setSelectedHub] = useState<string | null>(null);
-  const [language, setLanguage] = useState("EN");
+  const [language, setLanguage] = useState<"EN" | "ML" | "HI" | "AR">("EN");
   const [calculatorType, setCalculatorType] = useState<"Purchase" | "Care Club">("Purchase");
   const [amount, setAmount] = useState("4000");
   const [padMode, setPadMode] = useState<"Auto" | "Manual">("Auto");
@@ -51,12 +53,11 @@ export default function HomePage() {
   function addManualCode() { if (manualCode.length === 3) { setManualCodes(v => [...v, manualCode]); setManualCode(""); } }
 
   return <main className="site-shell">
-    <div className="top-strip"><span>VLOOP AI MART · INTERNATIONAL PLATFORM</span><span>DEMO PREVIEW · NO LIVE PAYMENTS</span></div>
-    <header className="header">
-      <a className="brand" href="#" aria-label="VLOOP AI MART home"><span className="brand-mark"><span>V</span></span><span className="brand-copy"><strong>VLOOP <em>AI MART</em></strong><b className="international-label">INTERNATIONAL PLATFORM</b><small>Smarter Commerce. Trusted Rewards.</small></span></a>
-      <nav className="nav-links" aria-label="Main navigation"><a href="#marketplace">Marketplace</a><a href="#smartpad">SmartPad</a><a href="#benefits">Weekly Benefits</a><a href="#care">Care Club</a></nav>
-      <div className="header-actions"><select aria-label="Select language" value={language} onChange={e => setLanguage(e.target.value)}><option value="EN">EN</option><option value="ML">ML</option><option value="HI">HI</option><option value="AR">AR</option></select><button className="help-button" onClick={() => document.getElementById("marketplace")?.scrollIntoView({ behavior: "smooth" })}>✦ AI Help</button></div>
-    </header>
+    <VloopHeader
+      language={language}
+      onLanguageChange={setLanguage}
+      onHelpClick={() => document.getElementById("marketplace")?.scrollIntoView({ behavior: "smooth" })}
+    />
     <section className="hero"><div className="hero-copy"><div className="eyebrow"><span className="pulse" /> ONE PLATFORM · GLOBAL COMMERCE</div><h1>Discover more.<br/><span>Shop smarter.</span></h1><p>Explore everyday products, community-made goods, local services and business supplies through one connected marketplace.</p><div className="hero-actions"><a className="primary-button" href="#marketplace">Explore Marketplace <span>→</span></a><a className="secondary-button" href="#smartpad">Open SmartPad</a></div><div className="hero-note">Kerala, India <b>·</b> Demo Location <span>Not a registered office address</span></div></div><div className="hero-visual" aria-label="VLOOP AI MART cosmic marketplace illustration"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="hero-tile tile-main"><span>✦</span><b>VLOOP</b><small>AI MART</small></div><div className="hero-tile tile-small tile-top">🛍️ <small>Commerce</small></div><div className="hero-tile tile-small tile-right">🌐 <small>Global</small></div><div className="hero-tile tile-small tile-bottom">💚 <small>Community</small></div></div></section>
     <section className="trust-row"><div><span>01</span><b>Commerce First</b><small>One connected marketplace</small></div><div><span>02</span><b>Rewards Second</b><small>Transparent point rules</small></div><div><span>03</span><b>Community Third</b><small>Care Club separation</small></div></section>
     <section className="market-section section-wrap" id="marketplace"><div className="section-heading"><div><div className="eyebrow">EXPLORE THE ECOSYSTEM</div><h2>Five connected marketplace hubs</h2><p>Choose a hub to explore its categories and SmartPoints rule.</p></div><span className="demo-pill">5 main hubs</span></div>
@@ -77,6 +78,6 @@ export default function HomePage() {
         </div></div></section>
     <section className="benefits-section section-wrap" id="benefits"><div className="benefit-card"><div className="benefit-copy"><div className="eyebrow gold">VLOOP CUSTOMER BENEFIT PROGRAMME</div><h2>Weekly Profit Share<br/><span>to Customers</span></h2><p>No Separate Entry Fee. A proposed customer-benefit programme, subject to published eligibility, operating rules and applicable local review.</p><div className="benefit-tags"><span>NO SEPARATE ENTRY FEE</span><span>WEEKLY PROGRAMME CONCEPT</span></div></div><div className="benefit-side"><div className="benefit-icon">✦</div><h3>Weekly Customer<br/>Benefit Programme</h3><p>No live campaign, draw, selection or payout is active in this preview.</p><span className="status-label">PREVIEW CONCEPT · NOT LIVE</span></div></div><p className="legal-note">This is not a promise of profit share, payout or guaranteed benefit. No campaign entry, selection or payment is active. Internal finance allocations are not displayed here.</p></section>
     <section className="care-section section-wrap" id="care"><div className="care-card"><div className="care-symbol">💚</div><div className="care-copy"><div className="eyebrow emerald">COMMUNITY & SOCIAL IMPACT</div><h2>VLOOP Care Club</h2><p>A voluntary community-support hub with its own Social Impact Ledger, separate from the Commerce Value Pool and weekly customer-benefit programme.</p><span className="care-rule">₹10 eligible contribution = 5 SmartPoints <small>· preview rule only</small></span></div><span className="separate-label">SEPARATE SOCIAL IMPACT LEDGER</span></div></section>
-    <footer className="footer"><div className="footer-brand"><span className="brand-mark"><span>V</span></span><div><b>VLOOP AI MART</b><small>INTERNATIONAL PLATFORM</small></div></div><p>Smarter Commerce. Trusted Rewards.</p><div className="footer-trust"><span>Verified Technology Platform*</span><span>No Separate Entry Fee</span><span>Transparent SmartPoints</span><span>Powered by VCOS™</span></div><small>*Platform verification and merchant verification are not yet connected in this demo.</small><small>Kerala, India · Demo Location · Not a registered office address</small><div className="footer-bottom">© 2026 VLOOP · Demo preview · No live payments or wallet operations</div></footer>
+    <footer className="footer"><div className="footer-brand"><VloopLogo size={36} glow={false} /><div><b>VLOOP AI MART</b><small>INTERNATIONAL PLATFORM</small></div></div><p>Smarter Commerce. Trusted Rewards.</p><div className="footer-trust"><span>Verified Technology Platform*</span><span>No Separate Entry Fee</span><span>Transparent SmartPoints</span><span>Powered by VCOS™</span></div><small>*Platform verification and merchant verification are not yet connected in this demo.</small><small>Kerala, India · Demo Location · Not a registered office address</small><div className="footer-bottom">© 2026 VLOOP · Demo preview · No live payments or wallet operations</div></footer>
   </main>;
 }
