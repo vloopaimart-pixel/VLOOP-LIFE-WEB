@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { calculateVloopValue, type CalculationMode, type InputType } from "../lib/vloopMath";
 
 const money = (value: number) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(value);
@@ -16,6 +16,24 @@ export function VloopSmartPad() {
   const [manualPoints, setManualPoints] = useState("1");
   const [manualCodes, setManualCodes] = useState<ManualAllocation[]>([]);
   const [voiceActive, setVoiceActive] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const transferredAmount = params.get("smartpadAmount");
+    if (transferredAmount !== null) {
+      const parsedAmount = Number(transferredAmount);
+      if (Number.isFinite(parsedAmount) && parsedAmount > 0) {
+        setMode("PURCHASE");
+        setInputType("CASH");
+        setValue(String(parsedAmount));
+        setBatch([]);
+        setManualCodes([]);
+        params.delete("smartpadAmount");
+        const remainingQuery = params.toString();
+        window.history.replaceState(null, "", `${window.location.pathname}${remainingQuery ? `?${remainingQuery}` : ""}${window.location.hash}`);
+      }
+    }
+  }, []);
 
   const numericValue = Math.max(0, Number(value) || 0);
   const result = useMemo(() => calculateVloopValue(numericValue, mode, inputType), [numericValue, mode, inputType]);
