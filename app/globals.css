@@ -204,3 +204,28 @@
 .vloop-products-empty span{color:#91a4bd;font-size:10px}
 .vloop-products-empty button{margin-top:4px;padding:9px 12px;border:1px solid #23627a;border-radius:8px;background:#0b3445;color:#c8f5ff;font-size:9px;font-weight:800}
 @media(max-width:560px){.vloop-product-search{min-height:45px}.vloop-product-search input{font-size:10px}.vloop-category-select{width:100%;justify-content:space-between}.vloop-category-select select{flex:1;max-width:none}.vloop-product-filters>span{margin-left:0}.vloop-product-filters .vloop-clear-filters{margin-left:auto}}
+
+
+/* Phase 06 — six-hub balance and simplified SmartPad */
+.hub-card.business-matrix-hub{background:linear-gradient(145deg,#241a45,#171b32);border-color:#5b3ba0}
+.business-matrix-hub .hub-icon{background:#3b246b}
+.business-matrix-hub .hub-card-copy em{color:#b99aff}
+.business-matrix-details{border-color:#6843a7;background:#1c1831}
+.business-matrix-details p{color:#c2a5ff}
+.vloop-input-mode-link{display:inline-block;margin-top:8px;padding:0;border:0;background:transparent;color:#83dced;font-size:9px;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.manual-points-summary{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;margin-bottom:10px;border:1px solid #2d4059;border-radius:9px;background:#0c1524;color:#94a7bf;font-size:9px}
+.manual-points-summary b{display:block;margin-top:4px;color:#70e3ed;font:800 20px Manrope}
+.manual-points-input{width:100%;padding:10px 12px;margin:5px 0 10px;border:1px solid #34465f;border-radius:9px;background:#0c1524;color:#f5f9ff;font-weight:800}
+.manual-list{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px}
+.manual-list>b{width:100%}
+.manual-list>span{padding:7px 9px;border:1px solid #31516a;border-radius:7px;background:#10283a;color:#bcefff;font-size:9px}
+.manual-disclaimer{display:block;margin-top:10px;color:#7d91aa;font-size:8px;line-height:1.5}
+.vloop-pattern-guide{margin-top:18px;padding:15px 17px;border:1px solid #3c4164;border-radius:12px;background:#111b2d}
+.vloop-pattern-guide summary{color:#cbbaff;font-size:10px;font-weight:900;cursor:pointer}
+.vloop-pattern-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.vloop-pattern-grid>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #39435f;border-radius:9px;background:#171d34}
+.vloop-pattern-grid b{color:#e8e2ff;font-size:9px}
+.vloop-pattern-grid strong{color:#d8c6ff;font:800 19px Manrope}
+.vloop-pattern-grid small,.vloop-pattern-guide>p{color:#91a0ba;font-size:8px;line-height:1.5}
+.vloop-pattern-guide>p{margin:12px 0 0}
+@media(max-width:700px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vloop-pattern-grid{grid-template-columns:1fr}.manual-points-summary{gap:6px}}
