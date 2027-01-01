@@ -56,7 +56,7 @@ function ProductCard({ product }: { product: DemoProduct }) {
           {detailsOpen ? "Hide product details" : "View product details"} <span>{detailsOpen ? "−" : "+"}</span>
         </button>
         {detailsOpen && <div className="vloop-product-details"><b>About this sample item</b><p>{product.detail}</p><span>DEMO ONLY · NOT AVAILABLE TO PURCHASE</span></div>}
-        <a className="vloop-product-calculator" href="#smartpad">Open SmartPad calculator ↗</a>
+        <a className="vloop-product-calculator" href={validPrice ? `/?smartpadAmount=${encodeURIComponent(price)}#smartpad` : "#smartpad"}>{validPrice ? "Use this price in SmartPad ↗" : "Open SmartPad calculator ↗"}</a>
       </div>
     </article>
   );
