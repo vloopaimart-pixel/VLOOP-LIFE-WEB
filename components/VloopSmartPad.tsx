@@ -15,6 +15,7 @@ export function VloopSmartPad() {
   const [manual, setManual] = useState("");
   const [manualPoints, setManualPoints] = useState("1");
   const [manualCodes, setManualCodes] = useState<ManualAllocation[]>([]);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [voiceActive, setVoiceActive] = useState(false);
 
   useEffect(() => {
@@ -40,6 +41,10 @@ export function VloopSmartPad() {
   const allocatedPoints = manualCodes.reduce((sum, item) => sum + item.points, 0);
   const remainingPoints = Math.max(0, result.points - allocatedPoints);
   const selectedPoints = Math.max(0, Math.floor(Number(manualPoints) || 0));
+  const editingPoints = editingIndex === null ? 0 : (manualCodes[editingIndex]?.points || 0);
+  const availableForCurrent = remainingPoints + editingPoints;
+  const printItems = padMode === "AUTO" ? batch.map(code => ({ code, points: 1 })) : manualCodes;
+  const printPoints = printItems.reduce((sum, item) => sum + item.points, 0);
   const canGenerate = result.smartCodeUnits > 0;
 
   function speak(text: string) {
@@ -71,10 +76,26 @@ export function VloopSmartPad() {
   }
 
   function addManual() {
-    if (manual.length === 3 && selectedPoints > 0 && selectedPoints <= remainingPoints) {
+    if (manual.length !== 3 || selectedPoints < 1 || selectedPoints > availableForCurrent) return;
+    if (editingIndex !== null) {
+      setManualCodes(items => items.map((item, index) => index === editingIndex ? { code: manual, points: selectedPoints } : item));
+      setEditingIndex(null);
+    } else {
       setManualCodes(items => [...items, { code: manual, points: selectedPoints }]);
-      setManual(""); setManualPoints("1");
     }
+    setManual(""); setManualPoints("1");
+  }
+
+  function editManual(index: number) {
+    const item = manualCodes[index];
+    if (!item) return;
+    setEditingIndex(index); setManual(item.code); setManualPoints(String(item.points));
+  }
+
+  function deleteManual(index: number) {
+    setManualCodes(items => items.filter((_, itemIndex) => itemIndex !== index));
+    if (editingIndex === index) { setEditingIndex(null); setManual(""); setManualPoints("1"); }
+    else if (editingIndex !== null && editingIndex > index) setEditingIndex(editingIndex - 1);
   }
 
   return (
@@ -127,8 +148,9 @@ export function VloopSmartPad() {
             <div className="code-display"><span>3-DIGIT DEMO CODE</span><strong>{manual.padEnd(3, "—")}</strong></div>
             <div className="key-grid">{["1","2","3","4","5","6","7","8","9","C","0","⌫"].map(key =>
               <button key={key} onClick={() => key === "C" ? setManual("") : key === "⌫" ? setManual(old => old.slice(0, -1)) : setManual(old => (old + key).slice(-3))}>{key}</button>)}</div>
-            <button className="add-code-button" disabled={manual.length !== 3 || selectedPoints < 1 || selectedPoints > remainingPoints} onClick={addManual}>Add this code allocation</button>
-            {manualCodes.length > 0 && <div className="manual-list"><b>Local demo split</b>{manualCodes.map((item, index) => <span key={index}>{item.points} points → {item.code}</span>)}<button onClick={() => setManualCodes([])}>Clear split</button></div>}
+            <button className="add-code-button" disabled={manual.length !== 3 || selectedPoints < 1 || selectedPoints > availableForCurrent} onClick={addManual}>{editingIndex === null ? "Add this code allocation" : "Save code changes"}</button>
+            {editingIndex !== null && <button type="button" className="cancel-code-edit" onClick={() => { setEditingIndex(null); setManual(""); setManualPoints("1"); }}>Cancel edit</button>}
+            {manualCodes.length > 0 && <div className="manual-list"><b>Local demo split</b>{manualCodes.map((item, index) => <div className="manual-code-row" key={`${item.code}-${index}`}><span>{item.points} points → <b>{item.code}</b></span><div><button type="button" onClick={() => editManual(index)} aria-label={`Edit code ${item.code}`}>✏️ Edit</button><button type="button" onClick={() => deleteManual(index)} aria-label={`Delete code ${item.code}`}>🗑️ Delete</button></div></div>)}<button onClick={() => { setManualCodes([]); setEditingIndex(null); setManual(""); }}>Clear split</button></div>}
             {remainingPoints === 0 && result.points > 0 && <div className="batch-status">All available points allocated in this local preview.</div>}
             <small className="manual-disclaimer">Manual splits are local examples only. No code is issued or recorded.</small>
           </div>}
@@ -136,6 +158,8 @@ export function VloopSmartPad() {
             <span>{voiceActive ? "Voice active" : "Device voice support may vary"}</span></div>
         </div>
       </div>
+      {printItems.length > 0 && <button type="button" className="print-digital-slip-button" onClick={() => window.print()}>🖨️ Print / Save Digital Slip</button>}
+      {printItems.length > 0 && <section className="vloop-print-slip" aria-label="Printable VLOOP digital demo slip"><div className="print-slip-brand">VLOOP AI MART · SMARTPAD</div><h2>Digital Demo Slip</h2><p>DEMO ONLY · NOT AN ISSUED OR VERIFIED RECORD</p><dl><div><dt>Date</dt><dd>{new Date().toLocaleString("en-IN")}</dd></div><div><dt>Input amount</dt><dd>{inputType === "CASH" ? `₹${money(numericValue)}` : `${numericValue} SmartPoints`}</dd></div><div><dt>Estimated points</dt><dd>{result.points}</dd></div><div><dt>Selected codes</dt><dd>{printItems.length}</dd></div><div><dt>Allocated points</dt><dd>{printPoints}</dd></div></dl><h3>3-digit demo codes</h3><ul>{printItems.map((item, index) => <li key={`${item.code}-${index}`}>{item.code} <span>{item.points} point{item.points === 1 ? "" : "s"}</span></li>)}</ul><p className="print-slip-note">This is a locally generated demonstration only. It is not proof of purchase, entitlement, code issuance, eligibility, draw entry or reward.</p></section>}
       <details className="vloop-pattern-guide"><summary>View Weekly Pattern Guide</summary><div className="vloop-pattern-grid">
         <div><b>Straight · 123</b><strong>₹500</strong><small>Illustrative reference only</small></div>
         <div><b>Reverse · 321</b><strong>₹200</strong><small>Illustrative reference only</small></div>
