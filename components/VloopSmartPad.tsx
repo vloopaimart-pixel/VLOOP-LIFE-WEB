@@ -46,6 +46,7 @@ export function VloopSmartPad() {
   const selectedPoints = Math.max(0, Math.floor(Number(manualPoints) || 0));
   const editingPoints = editingIndex === null ? 0 : (activeAllocations[editingIndex]?.points || 0);
   const availableForCurrent = remainingPoints + editingPoints;
+  const duplicateCode = activeAllocations.some((item, index) => item.code === manual && index !== editingIndex);
   const printItems = activeAllocations;
   const parsedBenefitUnits = /^\\d+$/.test(benefitUnits) && benefitUnits.length <= 30 ? BigInt(benefitUnits) : 0n;
   const formatBigMoney = (amount: bigint) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount);
@@ -82,7 +83,7 @@ export function VloopSmartPad() {
   }
 
   function addManual() {
-    if (manual.length !== 3 || selectedPoints < 1 || selectedPoints > availableForCurrent) return;
+    if (manual.length !== 3 || duplicateCode || selectedPoints < 1 || selectedPoints > availableForCurrent) return;
     const setter = padMode === "AUTO" ? setBatch : setManualCodes;
     if (editingIndex !== null) {
       setter(items => items.map((item, index) => index === editingIndex ? { code: manual, points: selectedPoints } : item));
@@ -145,9 +146,9 @@ export function VloopSmartPad() {
             <b>{batch.length ? "Unique local demo codes generated" : "SmartCode Units · Batch Preview"}</b>
             <p>{mode === "PURCHASE" ? `${result.smartCodeUnits} units calculated from your amount.` : "Care Club points stay separate and do not create commerce SmartCode Units."}</p>
             <button className="generate-batch-button" disabled={!canGenerate} onClick={generateBatch}>Generate Auto Batch</button>
-            {batch.length > 0 && <><div className="batch-status">LOCAL DEMO · {batch.length} UNIQUE CODES · NOT ISSUED</div>
+            {batch.length > 0 && <><div className="batch-status">LOCAL DEMO · {batch.length} CODES · NOT ISSUED</div><div className="manual-points-summary"><span>Allocated points <b>{allocatedPoints}</b></span><span>Remaining points <b>{remainingPoints}</b></span></div>
               <div className="generated-codes" aria-label="Generated demo code list">{batch.map((item, index) => <div className="auto-code-row" key={`${item.code}-${index}`}><span><b>{item.code}</b> · {item.points} pt</span><div><button type="button" onClick={() => editManual(index)}>✏️ Edit</button><button type="button" onClick={() => deleteManual(index)}>🗑️ Delete</button></div></div>)}</div>
-              {editingIndex !== null && padMode === "AUTO" && <div className="auto-edit-panel"><label htmlFor="auto-edit-code">Edit 3-digit code</label><input id="auto-edit-code" inputMode="numeric" maxLength={3} value={manual} onChange={event => setManual(event.target.value.replace(/\\D/g, "").slice(0,3))}/><label htmlFor="auto-edit-points">Points for this code</label><input id="auto-edit-points" type="number" min="1" step="1" value={manualPoints} onChange={event => setManualPoints(event.target.value)}/><button type="button" disabled={manual.length !== 3 || selectedPoints < 1 || selectedPoints > availableForCurrent} onClick={addManual}>Save Auto code changes</button><button type="button" onClick={() => {setEditingIndex(null);setManual("");setManualPoints("1");}}>Cancel</button></div>}
+              {editingIndex !== null && padMode === "AUTO" && <div className="auto-edit-panel"><label htmlFor="auto-edit-code">Edit 3-digit code</label><input id="auto-edit-code" inputMode="numeric" maxLength={3} value={manual} onChange={event => setManual(event.target.value.replace(/\D/g, "").slice(0,3))}/><label htmlFor="auto-edit-points">Points for this code</label><input id="auto-edit-points" type="number" min="1" step="1" value={manualPoints} onChange={event => setManualPoints(event.target.value)}/><button type="button" disabled={manual.length !== 3 || duplicateCode || selectedPoints < 1 || selectedPoints > availableForCurrent} onClick={addManual}>Save Auto code changes</button><button type="button" onClick={() => {setEditingIndex(null);setManual("");setManualPoints("1");}}>Cancel</button></div>}
               <button className="read-batch-button" onClick={() => speak(batch.map(item => `${item.code}, ${item.points} points`).join(". "))}>🔊 Read code list aloud</button></>}
             <small>Codes are sampled without duplicates from 000–999 in this browser session only. Not reserved, issued, verified or stored.</small>
           </div> : <div className="manual-pad">
@@ -157,7 +158,7 @@ export function VloopSmartPad() {
             <div className="code-display"><span>3-DIGIT DEMO CODE</span><strong>{manual.padEnd(3, "—")}</strong></div>
             <div className="key-grid">{["1","2","3","4","5","6","7","8","9","C","0","⌫"].map(key =>
               <button key={key} onClick={() => key === "C" ? setManual("") : key === "⌫" ? setManual(old => old.slice(0, -1)) : setManual(old => (old + key).slice(-3))}>{key}</button>)}</div>
-            <button className="add-code-button" disabled={manual.length !== 3 || selectedPoints < 1 || selectedPoints > availableForCurrent} onClick={addManual}>{editingIndex === null ? "Add this code allocation" : "Save code changes"}</button>
+            <button className="add-code-button" disabled={manual.length !== 3 || duplicateCode || selectedPoints < 1 || selectedPoints > availableForCurrent} onClick={addManual}>{editingIndex === null ? "Add this code allocation" : "Save code changes"}</button>
             {editingIndex !== null && <button type="button" className="cancel-code-edit" onClick={() => { setEditingIndex(null); setManual(""); setManualPoints("1"); }}>Cancel edit</button>}
             {manualCodes.length > 0 && <div className="manual-list"><b>Local demo split</b>{manualCodes.map((item, index) => <div className="manual-code-row" key={`${item.code}-${index}`}><span>{item.points} points → <b>{item.code}</b></span><div><button type="button" onClick={() => editManual(index)} aria-label={`Edit code ${item.code}`}>✏️ Edit</button><button type="button" onClick={() => deleteManual(index)} aria-label={`Delete code ${item.code}`}>🗑️ Delete</button></div></div>)}<button onClick={() => { setManualCodes([]); setEditingIndex(null); setManual(""); }}>Clear split</button></div>}
             {remainingPoints === 0 && result.points > 0 && <div className="batch-status">All available points allocated in this local preview.</div>}
