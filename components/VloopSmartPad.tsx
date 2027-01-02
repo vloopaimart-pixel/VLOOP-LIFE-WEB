@@ -48,7 +48,7 @@ export function VloopSmartPad() {
   const availableForCurrent = remainingPoints + editingPoints;
   const duplicateCode = activeAllocations.some((item, index) => item.code === manual && index !== editingIndex);
   const printItems = activeAllocations;
-  const parsedBenefitUnits = /^\d+$/.test(benefitUnits) && benefitUnits.length <= 30 ? BigInt(benefitUnits) : BigInt(0);
+  const parsedBenefitUnits = /^\d+$/.test(benefitUnits) ? BigInt(benefitUnits) : BigInt(0);
   const formatBigMoney = (amount: bigint) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount);
   const printPoints = printItems.reduce((sum, item) => sum + item.points, 0);
   const canGenerate = result.smartCodeUnits > 0;
