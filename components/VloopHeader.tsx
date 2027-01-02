@@ -33,12 +33,12 @@ export function VloopHeader({
 
   return (
     <div className="vloop-global-header">
-      <div className="vloop-international-banner">
-        <span>INTERNATIONAL PLATFORM</span>
+      <div className="vloop-international-banner" aria-label="Customer benefit programme demonstration notice">
+        <span>{language === "ML" ? "അധിക എൻട്രി ഫീസ് ഇല്ല" : "NO SEPARATE ENTRY FEE"}</span>
         <span className="banner-divider">·</span>
-        <span>POWERED BY VCOS™</span>
+        <span>{language === "ML" ? "ആഴ്ചതോറുമുള്ള ഉപഭോക്തൃ ആനുകൂല്യ പദ്ധതി — നിർദ്ദേശം" : "WEEKLY CUSTOMER BENEFIT CONCEPT"}</span>
         <span className="banner-divider">·</span>
-        <span className="vloop-demo-status">DEMO PREVIEW · NO LIVE PAYMENTS</span>
+        <span className="vloop-demo-status">{language === "ML" ? "ഡെമോ മാത്രം · ലൈവ് പേയ്മെന്റുകളില്ല" : "DEMO ONLY · NO LIVE PAYMENTS"}</span>
       </div>
 
       <header className="header vloop-header">
