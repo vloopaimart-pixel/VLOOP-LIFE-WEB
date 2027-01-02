@@ -11,12 +11,14 @@ export function VloopSmartPad() {
   const [inputType, setInputType] = useState<InputType>("CASH");
   const [value, setValue] = useState("4000");
   const [padMode, setPadMode] = useState<"AUTO" | "MANUAL">("AUTO");
-  const [batch, setBatch] = useState<string[]>([]);
+  const [batch, setBatch] = useState<ManualAllocation[]>([]);
   const [manual, setManual] = useState("");
   const [manualPoints, setManualPoints] = useState("1");
   const [manualCodes, setManualCodes] = useState<ManualAllocation[]>([]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [voiceActive, setVoiceActive] = useState(false);
+  const [benefitUnits, setBenefitUnits] = useState("1");
+  const [benefitCalculated, setBenefitCalculated] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -38,12 +40,15 @@ export function VloopSmartPad() {
 
   const numericValue = Math.max(0, Number(value) || 0);
   const result = useMemo(() => calculateVloopValue(numericValue, mode, inputType), [numericValue, mode, inputType]);
-  const allocatedPoints = manualCodes.reduce((sum, item) => sum + item.points, 0);
+  const activeAllocations = padMode === "AUTO" ? batch : manualCodes;
+  const allocatedPoints = activeAllocations.reduce((sum, item) => sum + item.points, 0);
   const remainingPoints = Math.max(0, result.points - allocatedPoints);
   const selectedPoints = Math.max(0, Math.floor(Number(manualPoints) || 0));
-  const editingPoints = editingIndex === null ? 0 : (manualCodes[editingIndex]?.points || 0);
+  const editingPoints = editingIndex === null ? 0 : (activeAllocations[editingIndex]?.points || 0);
   const availableForCurrent = remainingPoints + editingPoints;
-  const printItems = padMode === "AUTO" ? batch.map(code => ({ code, points: 1 })) : manualCodes;
+  const printItems = activeAllocations;
+  const parsedBenefitUnits = /^\\d+$/.test(benefitUnits) && benefitUnits.length <= 30 ? BigInt(benefitUnits) : 0n;
+  const formatBigMoney = (amount: bigint) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount);
   const printPoints = printItems.reduce((sum, item) => sum + item.points, 0);
   const canGenerate = result.smartCodeUnits > 0;
 
@@ -60,8 +65,9 @@ export function VloopSmartPad() {
       const swap = Math.floor(Math.random() * (index + 1));
       [pool[index], pool[swap]] = [pool[swap], pool[index]];
     }
-    const generated = pool.slice(0, Math.min(result.smartCodeUnits, 1000));
+    const generated = pool.slice(0, Math.min(result.smartCodeUnits, 1000)).map(code => ({ code, points: 1 }));
     setBatch(generated);
+    setEditingIndex(null); setManual(""); setManualPoints("1");
     if (generated.length) speak(`Demo batch generated: ${generated.length} local codes. Not issued or verified.`);
   }
 
@@ -77,23 +83,25 @@ export function VloopSmartPad() {
 
   function addManual() {
     if (manual.length !== 3 || selectedPoints < 1 || selectedPoints > availableForCurrent) return;
+    const setter = padMode === "AUTO" ? setBatch : setManualCodes;
     if (editingIndex !== null) {
-      setManualCodes(items => items.map((item, index) => index === editingIndex ? { code: manual, points: selectedPoints } : item));
+      setter(items => items.map((item, index) => index === editingIndex ? { code: manual, points: selectedPoints } : item));
       setEditingIndex(null);
-    } else {
+    } else if (padMode === "MANUAL") {
       setManualCodes(items => [...items, { code: manual, points: selectedPoints }]);
     }
     setManual(""); setManualPoints("1");
   }
 
   function editManual(index: number) {
-    const item = manualCodes[index];
+    const item = activeAllocations[index];
     if (!item) return;
     setEditingIndex(index); setManual(item.code); setManualPoints(String(item.points));
   }
 
   function deleteManual(index: number) {
-    setManualCodes(items => items.filter((_, itemIndex) => itemIndex !== index));
+    const setter = padMode === "AUTO" ? setBatch : setManualCodes;
+    setter(items => items.filter((_, itemIndex) => itemIndex !== index));
     if (editingIndex === index) { setEditingIndex(null); setManual(""); setManualPoints("1"); }
     else if (editingIndex !== null && editingIndex > index) setEditingIndex(editingIndex - 1);
   }
@@ -138,8 +146,9 @@ export function VloopSmartPad() {
             <p>{mode === "PURCHASE" ? `${result.smartCodeUnits} units calculated from your amount.` : "Care Club points stay separate and do not create commerce SmartCode Units."}</p>
             <button className="generate-batch-button" disabled={!canGenerate} onClick={generateBatch}>Generate Auto Batch</button>
             {batch.length > 0 && <><div className="batch-status">LOCAL DEMO · {batch.length} UNIQUE CODES · NOT ISSUED</div>
-              <div className="generated-codes" aria-label="Generated demo code list">{batch.map(code => <span key={code}>{code}</span>)}</div>
-              <button className="read-batch-button" onClick={() => speak(batch.join(", "))}>🔊 Read code list aloud</button></>}
+              <div className="generated-codes" aria-label="Generated demo code list">{batch.map((item, index) => <div className="auto-code-row" key={`${item.code}-${index}`}><span><b>{item.code}</b> · {item.points} pt</span><div><button type="button" onClick={() => editManual(index)}>✏️ Edit</button><button type="button" onClick={() => deleteManual(index)}>🗑️ Delete</button></div></div>)}</div>
+              {editingIndex !== null && padMode === "AUTO" && <div className="auto-edit-panel"><label htmlFor="auto-edit-code">Edit 3-digit code</label><input id="auto-edit-code" inputMode="numeric" maxLength={3} value={manual} onChange={event => setManual(event.target.value.replace(/\\D/g, "").slice(0,3))}/><label htmlFor="auto-edit-points">Points for this code</label><input id="auto-edit-points" type="number" min="1" step="1" value={manualPoints} onChange={event => setManualPoints(event.target.value)}/><button type="button" disabled={manual.length !== 3 || selectedPoints < 1 || selectedPoints > availableForCurrent} onClick={addManual}>Save Auto code changes</button><button type="button" onClick={() => {setEditingIndex(null);setManual("");setManualPoints("1");}}>Cancel</button></div>}
+              <button className="read-batch-button" onClick={() => speak(batch.map(item => `${item.code}, ${item.points} points`).join(". "))}>🔊 Read code list aloud</button></>}
             <small>Codes are sampled without duplicates from 000–999 in this browser session only. Not reserved, issued, verified or stored.</small>
           </div> : <div className="manual-pad">
             <div className="manual-points-summary"><span>Total points <b>{result.points}</b></span><span>Remaining points <b>{remainingPoints}</b></span></div>
@@ -159,7 +168,8 @@ export function VloopSmartPad() {
         </div>
       </div>
       {printItems.length > 0 && <button type="button" className="print-digital-slip-button" onClick={() => window.print()}>🖨️ Print / Save Digital Slip</button>}
-      {printItems.length > 0 && <section className="vloop-print-slip" aria-label="Printable VLOOP digital demo slip"><div className="print-slip-brand">VLOOP AI MART · SMARTPAD</div><h2>Digital Demo Slip</h2><p>DEMO ONLY · NOT AN ISSUED OR VERIFIED RECORD</p><dl><div><dt>Date</dt><dd>{new Date().toLocaleString("en-IN")}</dd></div><div><dt>Input amount</dt><dd>{inputType === "CASH" ? `₹${money(numericValue)}` : `${numericValue} SmartPoints`}</dd></div><div><dt>Estimated points</dt><dd>{result.points}</dd></div><div><dt>Selected codes</dt><dd>{printItems.length}</dd></div><div><dt>Allocated points</dt><dd>{printPoints}</dd></div></dl><h3>3-digit demo codes</h3><ul>{printItems.map((item, index) => <li key={`${item.code}-${index}`}>{item.code} <span>{item.points} point{item.points === 1 ? "" : "s"}</span></li>)}</ul><p className="print-slip-note">This is a locally generated demonstration only. It is not proof of purchase, entitlement, code issuance, eligibility, draw entry or reward.</p></section>}
+      {printItems.length > 0 && <section className="vloop-print-slip" aria-label="Printable VLOOP digital demo slip"><div className="print-slip-brand">VLOOP AI MART · SMARTPAD</div><h2>Digital Demo Slip</h2><p>DEMO ONLY · NOT AN ISSUED OR VERIFIED RECORD</p><dl><div><dt>Date</dt><dd>{new Date().toLocaleString("en-IN")}</dd></div><div><dt>Calculation</dt><dd>{mode === "PURCHASE" ? "Purchase / Service" : "Care Club"}</dd></div><div><dt>Input amount</dt><dd>{inputType === "CASH" ? `₹${money(numericValue)}` : `${numericValue} SmartPoints`}</dd></div><div><dt>Pad mode</dt><dd>{padMode}</dd></div><div><dt>Estimated points</dt><dd>{result.points}</dd></div><div><dt>Selected Smart Units</dt><dd>{result.smartCodeUnits}</dd></div><div><dt>Reference value (non-cash)</dt><dd>₹{money(result.benefitValueInr)}</dd></div><div><dt>Selected codes</dt><dd>{printItems.length}</dd></div><div><dt>Allocated points</dt><dd>{printPoints}</dd></div></dl><h3>3-digit demo codes</h3><ul>{printItems.map((item, index) => <li key={`${item.code}-${index}`}>{item.code} <span>{item.points} point{item.points === 1 ? "" : "s"}</span></li>)}</ul><p className="print-slip-note">This is a locally generated demonstration only. It is not proof of purchase, entitlement, code issuance, eligibility, draw entry or reward.</p></section>}
+      <section className="vloop-benefit-estimator"><div className="eyebrow">SMART UNIT BENEFIT ESTIMATOR</div><h3>Estimate by Smart Units</h3><p>Enter a whole-unit quantity. Large values are calculated with integer precision.</p><label htmlFor="benefit-units">Selected Smart Units</label><input id="benefit-units" type="text" inputMode="numeric" value={benefitUnits} onChange={event => {setBenefitUnits(event.target.value.replace(/[^0-9]/g, ""));setBenefitCalculated(false);}}/><button type="button" disabled={parsedBenefitUnits < 1n} onClick={() => setBenefitCalculated(true)}>Calculate Benefit Reference</button>{benefitCalculated && parsedBenefitUnits > 0n && <div className="vloop-benefit-results"><div><span>Base purchase equivalent</span><b>₹{formatBigMoney(parsedBenefitUnits * 40n)}</b></div><div><span>Reference value (non-cash)</span><b>₹{formatBigMoney(parsedBenefitUnits * 2n)}</b></div><p>Pattern figures below are inactive historical illustrations only. Multiplication is arithmetic for display, not a benefit, entitlement, return or payout.</p><div><span>Straight reference · ₹500 × units</span><b>₹{formatBigMoney(parsedBenefitUnits * 500n)}</b></div><div><span>Reverse reference · ₹200 × units</span><b>₹{formatBigMoney(parsedBenefitUnits * 200n)}</b></div><div><span>Mix reference · ₹100 × units</span><b>₹{formatBigMoney(parsedBenefitUnits * 100n)}</b></div></div>}</section>
       <details className="vloop-pattern-guide"><summary>View Weekly Pattern Guide</summary><div className="vloop-pattern-grid">
         <div><b>Straight · 123</b><strong>₹500</strong><small>Illustrative reference only</small></div>
         <div><b>Reverse · 321</b><strong>₹200</strong><small>Illustrative reference only</small></div>
