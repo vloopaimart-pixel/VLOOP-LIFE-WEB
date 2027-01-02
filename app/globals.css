@@ -234,3 +234,27 @@
 /* SmartPad individual code actions and printable local demo slip */
 .manual-code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #293a50}.manual-code-row>div{display:flex;gap:6px;flex-wrap:wrap}.manual-code-row button,.cancel-code-edit{border:1px solid #40516b;background:#17263b;color:#dce8f8;border-radius:7px;padding:6px 9px;font-size:10px}.cancel-code-edit{margin-top:8px}.print-digital-slip-button{display:block;margin:18px auto 0;border:1px solid #1e9fbd;background:linear-gradient(120deg,#0b5368,#183b65);color:#effcff;border-radius:10px;padding:12px 16px;font-weight:800;font-size:12px}.vloop-print-slip{display:none}
 @media print{ @page{size:auto;margin:12mm} body{background:#fff!important;color:#111!important} body *{visibility:hidden!important} .vloop-print-slip,.vloop-print-slip *{visibility:visible!important} .vloop-print-slip{display:block!important;position:absolute;inset:0;width:100%;padding:12px;background:#fff!important;color:#111!important;font-family:Arial,sans-serif} .vloop-print-slip h2{font-size:24px;margin:10px 0 4px}.vloop-print-slip p{font-size:11px}.print-slip-brand{font-size:12px;font-weight:800;letter-spacing:1px}.vloop-print-slip dl{border-top:1px solid #bbb;border-bottom:1px solid #bbb;padding:10px 0}.vloop-print-slip dl div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.vloop-print-slip dt{font-weight:700}.vloop-print-slip dd{margin:0;text-align:right}.vloop-print-slip ul{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0;list-style:none}.vloop-print-slip li{border:1px solid #bbb;padding:7px;font-weight:700}.vloop-print-slip li span{display:block;font-size:10px;font-weight:400}.print-slip-note{border-top:1px solid #bbb;padding-top:10px;margin-top:16px} }
+
+/* SmartPad upgrade — Auto allocation controls and unit estimator */
+.auto-code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:7px 9px;border:1px solid #2e4963;border-radius:8px;background:#101f32;color:#dceaff;font-size:9px;text-align:left}
+.auto-code-row>span b{color:var(--cyan);font:800 13px Manrope;letter-spacing:1px}
+.auto-code-row>div{display:flex;gap:5px;flex-wrap:wrap}
+.auto-code-row button{border:1px solid #40516b;background:#17263b;color:#dce8f8;border-radius:7px;padding:6px 8px;font-size:9px}
+.auto-edit-panel{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;margin:12px 0;padding:12px;border:1px solid #3a5270;border-radius:10px;background:#101b2d;text-align:left}
+.auto-edit-panel label{align-self:end;color:#aebed2;font-size:9px}
+.auto-edit-panel input{min-width:0;width:100%;padding:9px;border:1px solid #3a4d67;border-radius:7px;background:#091321;color:#fff}
+.auto-edit-panel button{padding:9px;border:1px solid #24617a;border-radius:7px;background:#0d3b50;color:#e6fbff;font-size:9px;font-weight:800}
+.auto-edit-panel button:disabled{opacity:.4}
+.vloop-benefit-estimator{margin-top:18px;padding:18px;border:1px solid #31536d;border-radius:13px;background:linear-gradient(145deg,#101e31,#151b32)}
+.vloop-benefit-estimator h3{margin:7px 0;color:#f1f7ff;font:800 18px Manrope}
+.vloop-benefit-estimator>p{color:#95a8c0;font-size:9px;line-height:1.6}
+.vloop-benefit-estimator label{display:block;margin:12px 0 6px;color:#c4d1e1;font-size:10px;font-weight:700}
+.vloop-benefit-estimator input{width:100%;padding:11px;border:1px solid #38506b;border-radius:8px;background:#091525;color:#fff;font-weight:800}
+.vloop-benefit-estimator>button{margin-top:9px;padding:10px 13px;border:0;border-radius:8px;background:var(--cyan);color:#061321;font-size:10px;font-weight:900}
+.vloop-benefit-estimator>button:disabled{opacity:.4}
+.vloop-benefit-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.vloop-benefit-results>div{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #34435f;border-radius:8px;background:#0d1728}
+.vloop-benefit-results span{color:#a9b8cc;font-size:9px;line-height:1.4}
+.vloop-benefit-results b{color:#8be7f5;font:800 16px Manrope;overflow-wrap:anywhere}
+.vloop-benefit-results>p{grid-column:1/-1;margin:3px 0;color:#c5b88c;font-size:9px;line-height:1.6}
+@media(max-width:560px){.vloop-benefit-results{grid-template-columns:1fr}.auto-edit-panel{grid-template-columns:1fr 1fr}.auto-code-row{align-items:flex-start;flex-direction:column}}
